@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="cnr">
+<html lang="sr" data-kayak-lang="sr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Iznajmite kajak na Skadarskom jezeru i otkrijte skrivene kutke, lokvanje i bogatu floru i faunu. Cijene od 8€/sat, po kajaku za 2 osobe. Rezervišite telefonom, WhatsAppom ili Viberom.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-    <title>Kajak ture | Carevo Skadar Lake Tours</title>
+    <title>Iznajmljivanje kajaka Skadarsko jezero | Carevo Skadar Lake</title>
+    <script type="application/ld+json" id="kayakJsonLd">{}</script>
     <style>
         :root {
             --primary: #2c5f2d;
@@ -636,23 +638,273 @@
             .section-title h2 {
                 font-size: 2rem;
             }
-            
+
             .tour-title {
                 font-size: 1.8rem;
             }
-            
+
             .social-icons-large {
                 gap: 15px;
             }
-            
+
             .social-icon-large {
                 width: 50px;
                 height: 50px;
                 font-size: 20px;
             }
-            
+
             .footer-container {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        /* Feature check list */
+        .feature-check-list {
+            list-style: none;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .feature-check-list li {
+            color: #555;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .feature-check-list li i {
+            color: var(--primary);
+            margin-right: 10px;
+            width: 16px;
+        }
+
+        /* Kayak gallery */
+        .kayak-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            background: #eee;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 768px) {
+            .kayak-gallery {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* Price list (card with a list, not a table) */
+        .price-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .price-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .price-list-item .price-duration {
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .price-list-item .price-amount {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .price-list-item.best-value {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(44, 95, 45, 0.06), rgba(151, 188, 98, 0.06));
+        }
+
+        .best-value-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Google rating badge */
+        .google-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            color: var(--dark);
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .google-badge .stars {
+            color: #f5b301;
+            letter-spacing: 1px;
+        }
+
+        /* CTA buttons */
+        .kayak-cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-cta-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-cta-viber {
+            background: #7360F2;
+            color: white;
+        }
+
+        .btn-cta-instagram {
+            background: #E1306C;
+            color: white;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sticky mobile CTA bar */
+        .sticky-cta-bar {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-cta-bar {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                z-index: 1500;
+                box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.15);
+            }
+
+            .sticky-cta-bar a {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 16px 10px;
+                color: white;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+
+            .sticky-cta-bar .sticky-call {
+                background: var(--primary);
+            }
+
+            .sticky-cta-bar .sticky-whatsapp {
+                background: #25D366;
+            }
+
+            body {
+                padding-bottom: 62px;
             }
         }
     </style>
@@ -690,18 +942,18 @@
 
     <section class="page-banner">
         <div class="container">
-            <h1>Kajak avantura</h1>
-            <p>Iskusite netaknute vode Skadarskog jezera u svom tempu</p>
+            <h1 data-i18n="bannerTitle">Otkrijte skrivene kutke Skadarskog jezera</h1>
+            <p data-i18n="bannerSubtitle">Izdajemo kajake za nezaboravnu avanturu!</p>
         </div>
     </section>
 
-    <section class="kayak-section">
+    <section class="kayak-section" id="kayak-rental">
         <div class="container">
             <div class="section-title">
-                <h2>Kajak tura Skadarskim jezerom</h2>
-                <p>Veslajte kristalno čistim vodama i otkrijte skrivene uglove najvećeg jezera Crne Gore</p>
+                <h2 data-i18n="sectionLabel">Iznajmljivanje kajaka</h2>
+                <p data-i18n="description">Istražite netaknutu prirodu, vozite kajak pored lokvanja i otkrijte bogatstvo flore i faune. Savršeno za parove, prijatelje i porodice koji žele mir, tišinu i autentično iskustvo Skadarskog jezera.</p>
             </div>
-            
+
             <div class="kayak-tour-container">
                 <div class="kayak-tour-card">
                     <div class="tour-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('../kayak.jpg');">
@@ -709,50 +961,57 @@
                         <div class="tour-difficulty">Svi nivoi</div>
                     </div>
                     <div class="tour-content">
-                        <h3 class="tour-title">Kajak iskustvo Skadarskim jezerom</h3>
-                        <p class="tour-description">Krenite u nezaboravnu kajak avanturu kroz mirne vode Skadarskog jezera. Prikladna za sve nivoe vještine, ova tura sa vodiĉem kombinuje zadivljujuću prirodnu ljepotu sa kulturnim nasleđem dok veslate do skrivenih uvala i historijskih mjesta.</p>
-                        
-                        <ul class="tour-highlights">
-                            <li><i class="fa-solid fa-check"></i> Visokokvalitetni kajaci i oprema</li>
-                            <li><i class="fa-solid fa-check"></i> Posmatranje divlje prirode i ptica</li>
-                            <li><i class="fa-solid fa-check"></i> Kupanje u netaknutim vodama</li>
-                            <li><i class="fa-solid fa-check"></i> Prilika za fotografisanje</li>
-                            <li><i class="fa-solid fa-check"></i> Vodonepropusne torbe uključene</li>
-                            <li><i class="fa-solid fa-check"></i> Tradicionalni zalogaji i voda</li>
-                        </ul>
-                        
+                        <ul class="feature-check-list" id="kayakFeatures"></ul>
+
+                        <div class="kayak-gallery">
+                            <button class="gallery-item" type="button" data-full="/images/kayak-1.jpg">
+                                <img src="/images/kayak-1.jpg" alt="" loading="lazy" width="600" height="600">
+                            </button>
+                            <button class="gallery-item" type="button" data-full="/images/kayak-2.jpg">
+                                <img src="/images/kayak-2.jpg" alt="" loading="lazy" width="600" height="600">
+                            </button>
+                            <button class="gallery-item" type="button" data-full="/images/kayak-3.jpg">
+                                <img src="/images/kayak-3.jpg" alt="" loading="lazy" width="600" height="600">
+                            </button>
+                            <button class="gallery-item" type="button" data-full="/images/kayak-4.jpg">
+                                <img src="/images/kayak-4.jpg" alt="" loading="lazy" width="600" height="600">
+                            </button>
+                        </div>
+
                         <div class="pricing-section">
-                            <h3 class="pricing-title">Cijene iznajmljivanja kajaka</h3>
-                            <div class="pricing-grid">
-                                <div class="price-option">
-                                    <div class="price-duration">1 sat</div>
-                                    <div class="price-amount">€8</div>
-                                </div>
-                                <div class="price-option">
-                                    <div class="price-duration">2 sata</div>
-                                    <div class="price-amount">€15</div>
-                                </div>
-                                <div class="price-option">
-                                    <div class="price-duration">3 sata</div>
-                                    <div class="price-amount">€20</div>
-                                </div>
-                                <div class="price-option">
-                                    <div class="price-duration">4 sata</div>
-                                    <div class="price-amount">€25</div>
-                                </div>
-                                <div class="price-option">
-                                    <div class="price-duration">Cijeli dan</div>
-                                    <div class="price-amount">€30</div>
-                                </div>
+                            <h3 class="pricing-title" data-i18n="pricingTitle">Cjenovnik iznajmljivanja kajaka</h3>
+                            <ul class="price-list" id="kayakPriceList"></ul>
+                            <p class="pricing-note" data-i18n="pricingNote">Cijena je po kajaku za 2 osobe.</p>
+
+                            <div class="google-badge">
+                                <i class="fa-brands fa-google"></i>
+                                <span data-i18n="googleBadge">Google ocjena 5.0</span>
+                                <span class="stars">★★★★★</span>
                             </div>
-                            <p class="pricing-note">Odaberite savršeno trajanje avanture - sva oprema uključena!</p>
-                            <a href="booknow.html" class="book-btn">Rezerviši</a>
+
+                            <div class="kayak-cta-buttons">
+                                <a href="tel:+38268143899" class="btn-cta btn-cta-primary" data-i18n="ctaPrimary">Rezervišite odmah</a>
+                                <a href="#" class="btn-cta btn-cta-whatsapp" data-whatsapp-link target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="ctaWhatsapp">WhatsApp</span>
+                                </a>
+                                <a href="viber://chat?number=%2B38268143899" class="btn-cta btn-cta-viber">
+                                    <i class="fa-brands fa-viber"></i> <span data-i18n="ctaViber">Viber</span>
+                                </a>
+                                <a href="https://instagram.com/carevo_skadar_lake_cruise" class="btn-cta btn-cta-instagram" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-instagram"></i> <span data-i18n="ctaInstagram">Instagram</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="lightbox" id="kayakLightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Zatvori">&times;</button>
+        <img src="" alt="" id="lightboxImg">
+    </div>
 
     <section class="connect-section">
         <div class="container">
@@ -816,6 +1075,13 @@
         </div>
     </footer>
 
+    <div class="sticky-cta-bar">
+        <a href="tel:+38268143899" class="sticky-call"><i class="fa fa-phone"></i> +382 68 143 899</a>
+        <a href="#" class="sticky-whatsapp" data-whatsapp-link target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <script src="../i18n/kayak-i18n.js"></script>
+    <script src="../i18n/kayak-render.js"></script>
     <script>
         // Wait for DOM to be fully loaded
         document.addEventListener('DOMContentLoaded', function() {
@@ -863,16 +1129,29 @@
                 });
             });
 
-            // Add hover effects for price options
-            document.querySelectorAll('.price-option').forEach(option => {
-                option.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-3px) scale(1.02)';
-                });
-                
-                option.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
+            // Gallery lightbox
+            const lightbox = document.getElementById('kayakLightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxClose = document.getElementById('lightboxClose');
+
+            document.querySelectorAll('.gallery-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const img = btn.querySelector('img');
+                    lightboxImg.src = btn.getAttribute('data-full');
+                    lightboxImg.alt = img.alt;
+                    lightbox.classList.add('active');
                 });
             });
+
+            if (lightbox && lightboxClose) {
+                lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+                lightbox.addEventListener('click', function(e) {
+                    if (e.target === lightbox) lightbox.classList.remove('active');
+                });
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') lightbox.classList.remove('active');
+                });
+            }
         });
     </script>
 </body>
