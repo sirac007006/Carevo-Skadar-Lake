@@ -24,19 +24,9 @@ window.KAYAK_I18N = {
         ],
         bestValueLabel: "Best value",
         pricingNote: "Price is per kayak for 2 people.",
-        galleryAlt: [
-            "Kayak on Skadar Lake surrounded by water lilies",
-            "Couple paddling a kayak on Skadar Lake",
-            "Kayak resting near the reeds of Skadar Lake",
-            "Sunset kayak tour on Skadar Lake"
-        ],
         ctaPrimary: "Book now",
-        ctaWhatsapp: "WhatsApp",
-        ctaViber: "Viber",
-        ctaInstagram: "Instagram",
         whatsappHref: "https://wa.me/38268143899?text=Hello%2C%20I%20am%20interested%20in%20kayak%20rental",
         googleBadge: "Google rating 5.0",
-        stickyLabel: "Book now",
         jsonLd: {
             "@context": "https://schema.org",
             "@type": "TouristAttraction",
@@ -47,12 +37,6 @@ window.KAYAK_I18N = {
                 "name": "Skadar Lake, Montenegro"
             },
             "telephone": "+382 68 143 899",
-            "image": [
-                "/images/kayak-1.jpg",
-                "/images/kayak-2.jpg",
-                "/images/kayak-3.jpg",
-                "/images/kayak-4.jpg"
-            ],
             "offers": [
                 { "@type": "Offer", "name": "1 hour", "price": "8", "priceCurrency": "EUR" },
                 { "@type": "Offer", "name": "2 hours", "price": "15", "priceCurrency": "EUR" },
@@ -84,19 +68,9 @@ window.KAYAK_I18N = {
         ],
         bestValueLabel: "Najbolja vrijednost",
         pricingNote: "Cijena je po kajaku za 2 osobe.",
-        galleryAlt: [
-            "Kajak na Skadarskom jezeru okružen lokvanjima",
-            "Par vozi kajak na Skadarskom jezeru",
-            "Kajak pored trske na Skadarskom jezeru",
-            "Vožnja kajakom u zalasku sunca na Skadarskom jezeru"
-        ],
         ctaPrimary: "Rezervišite odmah",
-        ctaWhatsapp: "WhatsApp",
-        ctaViber: "Viber",
-        ctaInstagram: "Instagram",
         whatsappHref: "https://wa.me/38268143899?text=Zdravo%2C%20zanima%20me%20iznajmljivanje%20kajaka",
         googleBadge: "Google ocjena 5.0",
-        stickyLabel: "Rezerviši",
         jsonLd: {
             "@context": "https://schema.org",
             "@type": "TouristAttraction",
@@ -107,12 +81,6 @@ window.KAYAK_I18N = {
                 "name": "Skadarsko jezero, Crna Gora"
             },
             "telephone": "+382 68 143 899",
-            "image": [
-                "/images/kayak-1.jpg",
-                "/images/kayak-2.jpg",
-                "/images/kayak-3.jpg",
-                "/images/kayak-4.jpg"
-            ],
             "offers": [
                 { "@type": "Offer", "name": "1 sat", "price": "8", "priceCurrency": "EUR" },
                 { "@type": "Offer", "name": "2 sata", "price": "15", "priceCurrency": "EUR" },

@@ -185,13 +185,13 @@
             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../pocetna.jpg');
             background-size: cover;
             background-position: center;
-            height: 40vh;
+            min-height: 40vh;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             text-align: center;
-            padding-top: 80px;
+            padding: 150px 20px 60px;
         }
         
         .page-banner h1 {
@@ -680,77 +680,6 @@
             width: 16px;
         }
 
-        /* Kayak gallery */
-        .kayak-gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin: 40px 0;
-        }
-
-        .gallery-item {
-            aspect-ratio: 1 / 1;
-            overflow: hidden;
-            border-radius: 10px;
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            background: #eee;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        @media (min-width: 768px) {
-            .kayak-gallery {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .lightbox.active {
-            display: flex;
-        }
-
-        .lightbox img {
-            max-width: 100%;
-            max-height: 90vh;
-            border-radius: 8px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 2.5rem;
-            cursor: pointer;
-            line-height: 1;
-        }
-
         /* Price list (card with a list, not a table) */
         .price-list {
             list-style: none;
@@ -767,13 +696,18 @@
             margin-bottom: 12px;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
             border: 2px solid transparent;
-            position: relative;
         }
 
         .price-list-item .price-duration {
             font-size: 1rem;
             color: var(--dark);
             font-weight: 500;
+        }
+
+        .price-list-item .price-duration .best-value-label {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
         }
 
         .price-list-item .price-amount {
@@ -784,21 +718,6 @@
 
         .price-list-item.best-value {
             border-color: var(--primary);
-            background: linear-gradient(135deg, rgba(44, 95, 45, 0.06), rgba(151, 188, 98, 0.06));
-        }
-
-        .best-value-badge {
-            position: absolute;
-            top: -12px;
-            left: 20px;
-            background: var(--primary);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 3px 12px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         /* Google rating badge */
@@ -806,64 +725,14 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: white;
-            padding: 10px 20px;
-            border-radius: 30px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
             color: var(--dark);
             font-weight: 500;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .google-badge .stars {
-            color: #f5b301;
+            color: var(--primary);
             letter-spacing: 1px;
-        }
-
-        /* CTA buttons */
-        .kayak-cta-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 10px;
-        }
-
-        .btn-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-cta-primary {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-        }
-
-        .btn-cta-whatsapp {
-            background: #25D366;
-            color: white;
-        }
-
-        .btn-cta-viber {
-            background: #7360F2;
-            color: white;
-        }
-
-        .btn-cta-instagram {
-            background: #E1306C;
-            color: white;
-        }
-
-        .btn-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
         /* Sticky mobile CTA bar */
@@ -889,18 +758,11 @@
                 justify-content: center;
                 gap: 8px;
                 padding: 16px 10px;
+                background: var(--primary);
                 color: white;
                 text-decoration: none;
                 font-weight: 600;
                 font-size: 0.95rem;
-            }
-
-            .sticky-cta-bar .sticky-call {
-                background: var(--primary);
-            }
-
-            .sticky-cta-bar .sticky-whatsapp {
-                background: #25D366;
             }
 
             body {
@@ -963,21 +825,6 @@
                     <div class="tour-content">
                         <ul class="feature-check-list" id="kayakFeatures"></ul>
 
-                        <div class="kayak-gallery">
-                            <button class="gallery-item" type="button" data-full="/images/kayak-1.jpg">
-                                <img src="/images/kayak-1.jpg" alt="" loading="lazy" width="600" height="600">
-                            </button>
-                            <button class="gallery-item" type="button" data-full="/images/kayak-2.jpg">
-                                <img src="/images/kayak-2.jpg" alt="" loading="lazy" width="600" height="600">
-                            </button>
-                            <button class="gallery-item" type="button" data-full="/images/kayak-3.jpg">
-                                <img src="/images/kayak-3.jpg" alt="" loading="lazy" width="600" height="600">
-                            </button>
-                            <button class="gallery-item" type="button" data-full="/images/kayak-4.jpg">
-                                <img src="/images/kayak-4.jpg" alt="" loading="lazy" width="600" height="600">
-                            </button>
-                        </div>
-
                         <div class="pricing-section">
                             <h3 class="pricing-title" data-i18n="pricingTitle">Cjenovnik iznajmljivanja kajaka</h3>
                             <ul class="price-list" id="kayakPriceList"></ul>
@@ -989,18 +836,7 @@
                                 <span class="stars">★★★★★</span>
                             </div>
 
-                            <div class="kayak-cta-buttons">
-                                <a href="tel:+38268143899" class="btn-cta btn-cta-primary" data-i18n="ctaPrimary">Rezervišite odmah</a>
-                                <a href="#" class="btn-cta btn-cta-whatsapp" data-whatsapp-link target="_blank" rel="noopener">
-                                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="ctaWhatsapp">WhatsApp</span>
-                                </a>
-                                <a href="viber://chat?number=%2B38268143899" class="btn-cta btn-cta-viber">
-                                    <i class="fa-brands fa-viber"></i> <span data-i18n="ctaViber">Viber</span>
-                                </a>
-                                <a href="https://instagram.com/carevo_skadar_lake_cruise" class="btn-cta btn-cta-instagram" target="_blank" rel="noopener">
-                                    <i class="fa-brands fa-instagram"></i> <span data-i18n="ctaInstagram">Instagram</span>
-                                </a>
-                            </div>
+                            <a href="tel:+38268143899" class="book-btn" data-i18n="ctaPrimary">Rezervišite odmah</a>
                         </div>
                     </div>
                 </div>
@@ -1008,20 +844,17 @@
         </div>
     </section>
 
-    <div class="lightbox" id="kayakLightbox">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Zatvori">&times;</button>
-        <img src="" alt="" id="lightboxImg">
-    </div>
-
     <section class="connect-section">
         <div class="container">
             <div class="social-connect">
                 <h2 class="social-title">Povežite se sa nama</h2>
                 <p class="social-text">Pratite nas na društvenim mrežama za najnovije vijesti, predivne fotografije Skadarskog jezera i specijalne ponude za naše ture</p>
-                
+
                 <div class="social-icons-large">
                     <a href="tel:+38268143899" class="social-icon-large"><i class="fa fa-phone"></i></a>
-                    <a href="https://www.instagram.com/carevo_skadar_lake_cruise/" class="social-icon-large"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon-large" data-whatsapp-link target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="viber://chat?number=%2B38268143899" class="social-icon-large"><i class="fa-brands fa-viber"></i></a>
+                    <a href="https://instagram.com/carevo_skadar_lake_cruise" class="social-icon-large" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
                     <a href="mailto:balsalekic@gmail.com" class="social-icon-large"><i class="fa-solid fa-envelope"></i></a>
                     <a href="https://g.co/kgs/xnQtTcg" class="social-icon-large"><i class="fa-brands fa-google"></i></a>
                 </div>
@@ -1076,8 +909,7 @@
     </footer>
 
     <div class="sticky-cta-bar">
-        <a href="tel:+38268143899" class="sticky-call"><i class="fa fa-phone"></i> +382 68 143 899</a>
-        <a href="#" class="sticky-whatsapp" data-whatsapp-link target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="tel:+38268143899"><i class="fa fa-phone"></i> +382 68 143 899</a>
     </div>
 
     <script src="../i18n/kayak-i18n.js"></script>
@@ -1129,29 +961,6 @@
                 });
             });
 
-            // Gallery lightbox
-            const lightbox = document.getElementById('kayakLightbox');
-            const lightboxImg = document.getElementById('lightboxImg');
-            const lightboxClose = document.getElementById('lightboxClose');
-
-            document.querySelectorAll('.gallery-item').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const img = btn.querySelector('img');
-                    lightboxImg.src = btn.getAttribute('data-full');
-                    lightboxImg.alt = img.alt;
-                    lightbox.classList.add('active');
-                });
-            });
-
-            if (lightbox && lightboxClose) {
-                lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
-                lightbox.addEventListener('click', function(e) {
-                    if (e.target === lightbox) lightbox.classList.remove('active');
-                });
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape') lightbox.classList.remove('active');
-                });
-            }
         });
     </script>
 </body>

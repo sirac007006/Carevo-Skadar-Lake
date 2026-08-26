@@ -36,18 +36,11 @@
         t.priceList.forEach(function (p) {
             var li = document.createElement('li');
             li.className = 'price-list-item' + (p.best ? ' best-value' : '');
+            var durationHtml = p.duration + (p.best ? ' <span class="best-value-label">(' + t.bestValueLabel + ')</span>' : '');
             li.innerHTML =
-                (p.best ? '<span class="best-value-badge">' + t.bestValueLabel + '</span>' : '') +
-                '<span class="price-duration">' + p.duration + '</span>' +
+                '<span class="price-duration">' + durationHtml + '</span>' +
                 '<span class="price-amount">' + p.price + '</span>';
             priceListEl.appendChild(li);
-        });
-    }
-
-    var galleryImgs = document.querySelectorAll('.kayak-gallery .gallery-item img');
-    if (galleryImgs.length && Array.isArray(t.galleryAlt)) {
-        galleryImgs.forEach(function (img, i) {
-            if (t.galleryAlt[i]) img.alt = t.galleryAlt[i];
         });
     }
 
